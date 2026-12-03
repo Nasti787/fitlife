@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b25">
+<link rel="manifest" href="manifest.json">
+<title>FitLife — мой тренер</title>
+<style>
+:root{--bg:#eef1ef;--ink:#17211d;--muted:#66736c;--green:#16834f;--mint:#d9f4e4;--card:#fff;--line:#dce3de;--orange:#f0a45b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#111a17,#26372f);color:#fff;padding:22px 18px 20px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:21px;letter-spacing:.2px}.pill{background:#29483b;color:#d7f0e2;padding:6px 10px;border-radius:30px;font-size:12px}
+h1{font-size:25px;line-height:1.15;margin:22px 0 8px;max-width:330px}header p{margin:0;color:#c5d5cc}
+main{max-width:760px;margin:auto;padding:16px 15px 95px}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{border:0;background:none;color:var(--muted);font:inherit;font-size:11px;display:grid;gap:3px;justify-items:center;padding:5px 8px}.tabs button b{font-size:20px}.tabs button.active{color:#16834f;font-weight:800}
+.page{display:none}.page.active{display:block}.section-title{font-size:19px;font-weight:800;margin:20px 2px 11px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #20352a08}
+.hero-card{background:linear-gradient(135deg,#e1f1e7,#f8fbf8);border:0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:13px}.big{font-size:27px;font-weight:850}.btn{border:0;border-radius:13px;background:#16834f;color:white;padding:12px 15px;font:700 14px system-ui;cursor:pointer}.btn.secondary{background:var(--mint);color:var(--ink)}.btn.small{padding:8px 11px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}.stat strong{font-size:22px;display:block}.exercise{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center}.art{height:78px;border-radius:15px;background:#e6f1e9;display:grid;place-items:center;font-size:38px}.exercise h3{margin:0 0 3px;font-size:16px}.exercise p{margin:0 0 7px}.tag{display:inline-block;background:#f0f3ef;border-radius:20px;padding:3px 8px;font-size:11px;color:#53645a;margin:2px 3px 0 0}
+input,select{width:100%;padding:12px;border:1px solid #dce3dc;border-radius:12px;background:#fff;color:var(--ink);font:inherit;margin:5px 0 10px}label{font-size:13px;font-weight:700;display:block;margin-top:8px}
+.check{display:flex;align-items:center;gap:9px;margin:9px 0}.check input{width:19px;height:19px;margin:0;accent-color:var(--green)}
+.progress{height:9px;background:#e8eee8;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#20a660;width:0}
+.timer{font-size:48px;font-weight:850;text-align:center;margin:10px}.empty{color:var(--muted);text-align:center;padding:20px}
+a{color:var(--green);font-weight:700}.notice{font-size:12px;color:var(--muted);line-height:1.5}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#f0f4ef;border-radius:10px;text-align:center;padding:8px 2px;font-size:11px}.day b{display:block;font-size:14px}.day.done{background:#dceee4;color:#20583e}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">🌿 FitLife</div><div class="pill">ТВОЙ ЛИЧНЫЙ ТРЕНЕР</div></div>
+ <h1>Маленькие шаги.<br>Большие изменения.</h1>
+ <p>Домашние тренировки • 30–40 минут • начинающий уровень</p>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="card hero-card">
+  <div class="row"><div><div class="muted">ТВОЯ ЦЕЛЬ</div><strong>Похудение и сильное тело</strong></div><div style="font-size:35px">💚</div></div>
+  <p class="muted">Тренируйся в комфортном темпе. Отдых — тоже часть прогресса.</p>
+  <button class="btn" onclick="showPage('workout')">Начать тренировку →</button>
+ </div>
+ <div class="section-title">Твой прогресс</div>
+ <div class="grid">
+  <div class="stat"><span class="muted">Тренировок</span><strong id="workoutCount">0</strong><span class="muted">завершено</span></div>
+  <div class="stat"><span class="muted">Последний вес</span><strong id="latestWeight">—</strong><span class="muted">кг</span></div>
+ </div>
+ <div class="section-title">План на неделю</div>
+ <div class="card"><div class="week" id="week"></div><p class="notice">План: 3 силовые тренировки в неделю, между ними — прогулка или восстановление.</p></div>
+ <div class="section-title">Сегодняшний совет</div>
+ <div class="card">💡 Делай движения медленно и подконтрольно. Если появляется резкая боль, головокружение или сильная одышка — остановись.</div>
+</section>
+<section id="workout" class="page">
+ <div class="section-title">Тренировка A · всё тело</div>
+ <div class="card"><div class="row"><div><b>30–40 минут</b><div class="muted">Разминка 5 мин · основная часть · заминка</div></div><span class="tag">Начальный уровень</span></div>
+ <div class="progress" style="margin:12px 0 5px"><span id="sessionProgress"></span></div><div class="muted" id="sessionLabel">Выполнено 0 из 6</div></div>
+ <div id="exerciseList"></div>
+ <div class="card"><b>Завершение тренировки</b><p class="muted">Отметь упражнения выше. После выполнения нажми кнопку, чтобы сохранить занятие в статистику.</p><button class="btn" onclick="finishWorkout()">Завершить тренировку</button></div>
+ <div class="section-title">Таймер отдыха</div>
+ <div class="card"><div class="timer" id="timer">01:00</div><div class="row"><button class="btn secondary" onclick="setTimer(30)">30 сек</button><button class="btn secondary" onclick="setTimer(60)">60 сек</button><button class="btn secondary" onclick="setTimer(90)">90 сек</button></div><div class="row" style="margin-top:10px"><button class="btn" onclick="startTimer()">Старт</button><button class="btn secondary" onclick="stopTimer()">Сброс</button></div></div>
+</section>
+<section id="progressPage" class="page">
+ <div class="section-title">Измерения тела</div>
+ <div class="card">
+  <label>Дата</label><input id="measureDate" type="date">
+  <div class="grid"><div><label>Вес, кг</label><input id="weight" type="number" step=".1" placeholder="Например, 72.5"></div><div><label>Талия, см</label><input id="waist" type="number" step=".1" placeholder="Например, 82"></div><div><label>Бёдра, см</label><input id="hips" type="number" step=".1" placeholder="Например, 100"></div><div><label>Грудь, см</label><input id="chest" type="number" step=".1" placeholder="Например, 94"></div></div>
+  <button class="btn" onclick="saveMeasure()">Сохранить измерения</button>
+ </div>
+ <div class="section-title">История</div><div class="card" id="history"><div class="empty">Пока нет записей. Добавь первые измерения выше.</div></div>
+ <div class="section-title">Тренировки</div><div class="grid"><div class="stat"><span class="muted">Всего занятий</span><strong id="totalWorkouts">0</strong></div><div class="stat"><span class="muted">Упражнений отмечено</span><strong id="totalExercises">0</strong></div></div>
+</section>
+<section id="reminders" class="page">
+ <div class="section-title">Напоминания</div>
+ <div class="card"><p class="muted">Выбери удобное время. Разреши уведомления, когда браузер спросит. Для надёжных напоминаний приложение должно быть открыто; системные push-уведомления в этой автономной версии не подключены.</p>
+ <label>Время тренировки</label><input id="reminderTime" type="time" value="18:00">
+ <label class="check"><input id="reminderOn" type="checkbox" checked> Напоминать ежедневно</label>
+ <button class="btn" onclick="saveReminder()">Сохранить напоминание</button><p class="notice" id="reminderStatus"></p></div>
+ <div class="card"><b>Пример расписания</b><p>Понедельник — тренировка A<br>Среда — тренировка A<br>Пятница — тренировка A<br>Остальные дни — прогулка, растяжка или отдых.</p></div>
+</section>
+<section id="guide" class="page">
+ <div class="section-title">Техника и видео</div>
+ <p class="muted">Перед началом посмотри демонстрацию и прочитай подсказки. Видео открываются на YouTube.</p>
+ <div id="guideList"></div>
+ <div class="card"><b>Важно для безопасности</b><p class="notice">Начинай без дополнительного веса. Двигайся в диапазоне, который не вызывает боли. При хронических заболеваниях, беременности, травмах или сомнениях согласуй нагрузку со специалистом.</p></div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Главная</button>
+ <button data-page="workout" onclick="showPage('workout')"><b>🏃</b>Тренировка</button>
+ <button data-page="progressPage" onclick="showPage('progressPage')"><b>▥</b>Прогресс</button>
+ <button data-page="reminders" onclick="showPage('reminders')"><b>◷</b>Напоминания</button>
+ <button data-page="guide" onclick="showPage('guide')"><b>▣</b>Упражнения</button>
+</nav>
+<script>
+const exercises=[
+ {name:"Марш на месте",emoji:"🚶",sets:"2 минуты",desc:"Подними колени поочерёдно, мягко ставь стопу на пол. Плечи расслаблены, корпус ровный.",muscle:"Разминка",video:"marching in place exercise proper form"},
+ {name:"Приседание до стула",emoji:"🪑",sets:"2 × 8–10",desc:"Поставь стопы примерно на ширине плеч. Отведи таз назад, согни колени и коснись стула. Колени направляй туда же, куда носки.",muscle:"Ноги и ягодицы",video:"chair squat exercise proper form beginner"},
+ {name:"Отжимания от стены",emoji:"🧱",sets:"2 × 8–10",desc:"Ладони на стене на уровне груди. Согни локти, приблизь грудь к стене, затем плавно оттолкнись. Держи тело прямым.",muscle:"Грудь и руки",video:"wall push up proper form beginner"},
+ {name:"Ягодичный мост",emoji:"🌉",sets:"2 × 10",desc:"Ляг на спину, согни колени, стопы на полу. Напряги ягодицы и подними таз, не прогибая поясницу. Медленно опусти.",muscle:"Ягодицы",video:"glute bridge proper form beginner"},
+ {name:"Птица-собака",emoji:"🐦",sets:"2 × 8 на сторону",desc:"Встань на четвереньки. Вытяни противоположные руку и ногу, не разворачивая таз. Задержись на секунду и поменяй сторону.",muscle:"Кор и спина",video:"bird dog exercise proper form"},
+ {name:"Подъёмы на носки",emoji:"🦶",sets:"2 × 12",desc:"Держись за спинку стула. Поднимись на носки, задержись на секунду и медленно опустись.",muscle:"Икры и баланс",video:"standing calf raises proper form"}
+];
+let data=JSON.parse(localStorage.getItem('fitlifeData')||'{"measures":[],"workouts":0,"totalExercises":0,"reminder":null}');
+let checked=new Set(), timerLeft=60, timerId=null;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('fitlifeData',JSON.stringify(data))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);refresh()}
+function renderExercises(){ $('exerciseList').innerHTML=exercises.map((e,i)=>`<div class="card exercise"><div class="art">${e.emoji}</div><div><h3>${e.name}</h3><p class="muted">${e.sets} · ${e.muscle}</p><label class="check"><input type="checkbox" ${checked.has(i)?'checked':''} onchange="toggleExercise(${i},this.checked)"> Выполнено</label></div></div>`).join('');$('guideList').innerHTML=exercises.map(e=>`<div class="card"><div class="exercise"><div class="art">${e.emoji}</div><div><h3>${e.name}</h3><span class="tag">${e.muscle}</span><span class="tag">${e.sets}</span></div></div><p>${e.desc}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.video)}">▶ Смотреть видео с техникой</a></div>`).join('');updateSession()}
+function toggleExercise(i,on){on?checked.add(i):checked.delete(i);updateSession()}
+function updateSession(){let n=checked.size;$('sessionProgress').style.width=(n/exercises.length*100)+'%';$('sessionLabel').textContent=`Выполнено ${n} из ${exercises.length}`}
+function finishWorkout(){if(checked.size===0){alert('Сначала отметь выполненные упражнения.');return}data.workouts++;data.totalExercises+=checked.size;persist();checked.clear();renderExercises();refresh();alert('Тренировка сохранена. Отличная работа! 💚')}
+function setTimer(s){stopTimer();timerLeft=s;displayTimer()}
+function displayTimer(){$('timer').textContent=String(Math.floor(timerLeft/60)).padStart(2,'0')+':'+String(timerLeft%60).padStart(2,'0')}
+function startTimer(){if(timerId)return;timerId=setInterval(()=>{if(timerLeft>0){timerLeft--;displayTimer()}else{stopTimer();if('Notification'in window&&Notification.permission==='granted')new Notification('FitLife',{body:'Время отдыха закончилось. Продолжаем!'});else alert('Время отдыха закончилось!')}},1000)}
+function stopTimer(){if(timerId)clearInterval(timerId);timerId=null}
+function saveMeasure(){let obj={date:$('measureDate').value||new Date().toISOString().slice(0,10),weight:$('weight').value,waist:$('waist').value,hips:$('hips').value,chest:$('chest').value};if(!obj.weight&&!obj.waist&&!obj.hips&&!obj.chest){alert('Введи хотя бы одно измерение.');return}data.measures.push(obj);data.measures.sort((a,b)=>a.date.localeCompare(b.date));persist();['weight','waist','hips','chest'].forEach(id=>$(id).value='');refresh();alert('Измерения сохранены.')}
+function saveReminder(){data.reminder={time:$('reminderTime').value,on:$('reminderOn').checked};persist();if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();$('reminderStatus').textContent='Настройка сохранена. Напоминание сработает, пока приложение открыто.'}
+function refresh(){let last=data.measures[data.measures.length-1];$('workoutCount').textContent=data.workouts;$('totalWorkouts').textContent=data.workouts;$('totalExercises').textContent=data.totalExercises;$('latestWeight').textContent=last&&last.weight?last.weight:'—';$('history').innerHTML=data.measures.length?'<table><tr><th>Дата</th><th>Вес</th><th>Талия</th><th>Бёдра</th></tr>'+data.measures.slice().reverse().map(m=>`<tr><td>${m.date}</td><td>${m.weight||'—'}</td><td>${m.waist||'—'}</td><td>${m.hips||'—'}</td></tr>`).join('')+'</table>':'<div class="empty">Пока нет записей. Добавь первые измерения выше.</div>';renderWeek()}
+function renderWeek(){let names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];let d=new Date();let monday=new Date(d);monday.setDate(d.getDate()-((d.getDay()+6)%7));$('week').innerHTML=names.map((n,i)=>{let x=new Date(monday);x.setDate(monday.getDate()+i);let training=[0,2,4].includes(i);return `<div class="day ${training?'done':''}">${n}<b>${x.getDate()}</b>${training?'💪':'·'}</div>`}).join('')}
+function checkReminder(){if(!data.reminder||!data.reminder.on)return;let now=new Date(),key=now.toISOString().slice(0,10)+' '+now.toTimeString().slice(0,5);if(data.reminder.time===now.toTimeString().slice(0,5)&&sessionStorage.getItem('fitlifeNotified')!==key){sessionStorage.setItem('fitlifeNotified',key);if('Notification'in window&&Notification.permission==='granted')new Notification('Пора тренироваться! 💪',{body:'Твоя короткая тренировка ждёт тебя в FitLife.'});}}
+$('measureDate').value=new Date().toISOString().slice(0,10);
+if(data.reminder){$('reminderTime').value=data.reminder.time;$('reminderOn').checked=data.reminder.on}
+renderExercises();refresh();displayTimer();setInterval(checkReminder,15000);
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "FitLife — мой личный тренер",
+  "short_name": "FitLife",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f1",
+  "theme_color": "#172b25",
+  "lang": "ru",
+  "description": "Домашние тренировки, упражнения и отслеживание прогресса"
+}
